@@ -11,6 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 final class GameDatabase extends SQLiteOpenHelper {
+    static final int MIN_PLAYERS = 2;
+    static final int MAX_PLAYERS = 8;
+    static final int MAX_PLAYER_NAME_LENGTH = 32;
+    static final int MAX_ENTRY_POINTS = 100_000;
+    private static final long MAX_ABS_TOTAL_SCORE = 1_000_000L;
     private static final String DATABASE_NAME = "jeu_10000.db";
     private static final int DATABASE_VERSION = 5;
     private static final int TARGET_SCORE = 10000;
@@ -82,7 +87,19 @@ final class GameDatabase extends SQLiteOpenHelper {
         }
     }
 
+    static String sanitizePlayerName(String raw, String fallback) {
+        if (raw == null) return fallback;
+        String cleaned = raw.replaceAll("[\\p{Cc}\\p{Cf}]", "").trim();
+        if (cleaned.length() > MAX_PLAYER_NAME_LENGTH) {
+            cleaned = cleaned.substring(0, MAX_PLAYER_NAME_LENGTH).trim();
+        }
+        return cleaned.isEmpty() ? fallback : cleaned;
+    }
+
     long createGame(List<String> names) {
+        if (names == null || names.size() < MIN_PLAYERS || names.size() > MAX_PLAYERS) {
+            throw new IllegalArgumentException("Invalid player count");
+        }
         SQLiteDatabase db = getWritableDatabase();
         long now = System.currentTimeMillis();
         db.beginTransaction();
@@ -94,7 +111,7 @@ final class GameDatabase extends SQLiteOpenHelper {
             for (int i = 0; i < names.size(); i++) {
                 ContentValues player = new ContentValues();
                 player.put("game_id", gameId);
-                player.put("name", names.get(i));
+                player.put("name", sanitizePlayerName(names.get(i), "Player " + (i + 1)));
                 player.put("position", i);
                 db.insertOrThrow("players", null, player);
             }
@@ -106,12 +123,16 @@ final class GameDatabase extends SQLiteOpenHelper {
     }
 
     List<Game> games(String status, int limit) {
+        if (status != null && !status.equals("active") && !status.equals("finished")) {
+            throw new IllegalArgumentException("Invalid game status");
+        }
+        int safeLimit = Math.max(1, Math.min(limit, 500));
         List<Game> result = new ArrayList<>();
         String selection = status == null ? null : "status=?";
         String[] args = status == null ? null : new String[]{status};
         try (Cursor cursor = getReadableDatabase().query("games",
                 new String[]{"id", "created_at", "status", "winner_id", "current_player_position"},
-                selection, args, null, null, "updated_at DESC", Integer.toString(limit))) {
+                selection, args, null, null, "updated_at DESC", Integer.toString(safeLimit))) {
             while (cursor.moveToNext()) {
                 result.add(new Game(cursor.getLong(0), cursor.getLong(1),
                         cursor.getString(2), cursor.isNull(3) ? -1 : cursor.getLong(3),
@@ -193,6 +214,12 @@ final class GameDatabase extends SQLiteOpenHelper {
     }
 
     EntryResult addEntry(long gameId, long playerId, int points, String kind) {
+        if (!"score".equals(kind) && !"correction".equals(kind) && !"failure".equals(kind)) {
+            throw new IllegalArgumentException("Invalid entry kind");
+        }
+        if (points < -MAX_ENTRY_POINTS || points > MAX_ENTRY_POINTS) {
+            throw new IllegalArgumentException("Points out of allowed range");
+        }
         SQLiteDatabase db = getWritableDatabase();
         long now = System.currentTimeMillis();
         db.beginTransaction();
@@ -203,14 +230,25 @@ final class GameDatabase extends SQLiteOpenHelper {
         boolean resolveTies = false;
         List<Theft> thefts = new ArrayList<>();
         try {
+            if (isFinished(db, gameId) || !playerBelongsToGame(db, gameId, playerId)) {
+                db.setTransactionSuccessful();
+                return new EntryResult(false, thefts, false, false, false);
+            }
             String storedKind = kind;
             int storedPoints = points;
+            long currentScore = playerScore(db, gameId, playerId);
+            if (kind.equals("correction")) {
+                long projected = currentScore + points;
+                if (projected < -MAX_ABS_TOTAL_SCORE || projected > MAX_ABS_TOTAL_SCORE) {
+                    throw new IllegalArgumentException("Score total out of allowed range");
+                }
+            }
             if (kind.equals("score") && points > 0) {
                 boolean opened = isPlayerOpened(db, gameId, playerId);
                 if (!opened && points < OPENING_SCORE) {
                     storedKind = "opening_ignored";
                     openingRejected = true;
-                } else if ((long) playerScore(db, gameId, playerId) + points > TARGET_SCORE) {
+                } else if (currentScore + points > TARGET_SCORE) {
                     storedKind = "failure";
                     storedPoints = 0;
                     exactGoalFailure = true;
@@ -487,7 +525,7 @@ final class GameDatabase extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         db.beginTransaction();
         try {
-            if (isFinished(gameId)) {
+            if (isFinished(db, gameId)) {
                 db.setTransactionSuccessful();
                 return false;
             }
@@ -531,6 +569,9 @@ final class GameDatabase extends SQLiteOpenHelper {
     }
 
     private void adjustFailureMarks(SQLiteDatabase db, String table, long id, int delta) {
+        if (!"players".equals(table) && !"score_entries".equals(table)) {
+            throw new IllegalArgumentException("Invalid table");
+        }
         int marks;
         try (Cursor cursor = db.query(table, new String[]{"failure_marks"}, "id=?",
                 new String[]{Long.toString(id)}, null, null, null)) {
@@ -552,9 +593,21 @@ final class GameDatabase extends SQLiteOpenHelper {
     }
 
     boolean isFinished(long gameId) {
-        try (Cursor cursor = getReadableDatabase().query("games", new String[]{"status"},
+        return isFinished(getReadableDatabase(), gameId);
+    }
+
+    private boolean isFinished(SQLiteDatabase db, long gameId) {
+        try (Cursor cursor = db.query("games", new String[]{"status"},
                 "id=?", new String[]{Long.toString(gameId)}, null, null, null)) {
-            return cursor.moveToFirst() && cursor.getString(0).equals("finished");
+            return cursor.moveToFirst() && "finished".equals(cursor.getString(0));
+        }
+    }
+
+    private boolean playerBelongsToGame(SQLiteDatabase db, long gameId, long playerId) {
+        try (Cursor cursor = db.query("players", new String[]{"1"},
+                "id=? AND game_id=?", new String[]{Long.toString(playerId), Long.toString(gameId)},
+                null, null, null)) {
+            return cursor.moveToFirst();
         }
     }
 

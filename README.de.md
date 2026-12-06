@@ -3,7 +3,12 @@
   <a href="./README.fr.md">🇫🇷 Français</a> ·
   <a href="./README.es.md">🇪🇸 Español</a> ·
   <a href="./README.it.md">🇮🇹 Italiano</a> ·
-  <strong>🇩🇪 Deutsch</strong>
+  <strong>🇩🇪 Deutsch</strong> ·
+  <a href="./README.pt.md">🇵🇹 Português</a> ·
+  <a href="./README.nl.md">🇳🇱 Nederlands</a> ·
+  <a href="./README.ru.md">🇷🇺 Русский</a> ·
+  <a href="./README.zh.md">🇨🇳 中文</a> ·
+  <a href="./README.ja.md">🇯🇵 日本語</a>
 </p>
 
 <p align="center">
@@ -20,6 +25,9 @@
   <a href="https://github.com/furcy75/Dice10k/releases/latest">
     <img src="https://img.shields.io/github/v/release/furcy75/Dice10k?color=167D68&label=APK&style=flat-square" alt="Aktuelle Version">
   </a>
+  <a href="https://github.com/furcy75/Dice10k/releases">
+    <img src="https://img.shields.io/github/downloads/furcy75/Dice10k/total?color=167D68&label=Downloads&style=flat-square" alt="Downloads gesamt">
+  </a>
   <a href="https://github.com/furcy75/Dice10k/actions/workflows/build-release.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/furcy75/Dice10k/build-release.yml?style=flat-square&label=Build" alt="Build-Status">
   </a>
@@ -27,7 +35,7 @@
     <img src="https://img.shields.io/badge/Lizenz-GPL--3.0-blue?style=flat-square" alt="GPL-3.0 Lizenz">
   </a>
   <img src="https://img.shields.io/badge/Android-6.0%2B%20(API%2023)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 6.0+">
-  <img src="https://img.shields.io/badge/Sprachen-FR%20%C2%B7%20EN%20%C2%B7%20ES%20%C2%B7%20IT%20%C2%B7%20DE-informational?style=flat-square" alt="Sprachen: FR, EN, ES, IT, DE">
+  <img src="https://img.shields.io/badge/Sprachen-10-informational?style=flat-square" alt="10 Sprachen: FR, EN, ES, IT, DE, PT, NL, RU, ZH, JA">
 </p>
 
 <p align="center">
@@ -72,7 +80,7 @@
 
 ### Installation über ADB (Computer)
 ```sh
-adb install -r Dice10K-v1.1.0.apk
+adb install -r Dice10K-v1.2.0.apk
 ```
 
 ---
@@ -97,7 +105,7 @@ adb install -r Dice10K-v1.1.0.apk
 | **Kaskadierender Punktediebstahl** | Bei genauem Gleichstand verliert der Gegner seinen letzten Gewinn – inklusive Kaskaden-Auflösung und Übersicht. |
 | **Exakter Sieg bei 10.000** | Über 10.000 zählt als Fehlwurf; bei genau 10.000 wird das Spiel abgeschlossen und der Sieger angezeigt. |
 | **Verlauf & Fortsetzen** | Laufende Spiele sofort fortsetzen, Stufendetails je Spieler ansehen, Einträge rückgängig machen und alte Spiele verwalten. |
-| **5 integrierte Sprachen** | Automatische Erkennung der Systemsprache + schneller Sprachwechsel: **Français, English, Español, Italiano, Deutsch**. |
+| **10 integrierte Sprachen** | Automatische Erkennung der Systemsprache + schneller Sprachwechsel: **Français, English, Español, Italiano, Deutsch, Português, Nederlands, Русский, 中文, 日本語**. |
 | **100 % offline** | Lokale SQLite-Datenbank, keine Internetverbindung nötig. |
 
 ---
@@ -109,7 +117,7 @@ adb install -r Dice10K-v1.1.0.apk
 - **3-Fehlwürfe-Regel**: Fehlwurf-Kreuze gehören zur aktuellen Stufe; beim 3. Fehlwurf werden deren Punkte abgezogen.
 - **Gleichstand & Punktediebstahl**: Wer genau den Punktestand eines Gegners erreicht, zieht diesem den letzten erfolgreichen Gewinn ab – bei weiteren Gleichständen als Kaskade.
 
-👉 Die vollständigen Regeln in allen 5 Sprachen findest du in **[REGLES.md](./REGLES.md)**.
+👉 Die vollständigen Regeln in allen 10 Sprachen findest du in **[REGLES.md](./REGLES.md)**.
 
 ---
 

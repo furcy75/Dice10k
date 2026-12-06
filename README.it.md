@@ -3,7 +3,12 @@
   <a href="./README.fr.md">🇫🇷 Français</a> ·
   <a href="./README.es.md">🇪🇸 Español</a> ·
   <strong>🇮🇹 Italiano</strong> ·
-  <a href="./README.de.md">🇩🇪 Deutsch</a>
+  <a href="./README.de.md">🇩🇪 Deutsch</a> ·
+  <a href="./README.pt.md">🇵🇹 Português</a> ·
+  <a href="./README.nl.md">🇳🇱 Nederlands</a> ·
+  <a href="./README.ru.md">🇷🇺 Русский</a> ·
+  <a href="./README.zh.md">🇨🇳 中文</a> ·
+  <a href="./README.ja.md">🇯🇵 日本語</a>
 </p>
 
 <p align="center">
@@ -20,6 +25,9 @@
   <a href="https://github.com/furcy75/Dice10k/releases/latest">
     <img src="https://img.shields.io/github/v/release/furcy75/Dice10k?color=167D68&label=APK&style=flat-square" alt="Ultima release">
   </a>
+  <a href="https://github.com/furcy75/Dice10k/releases">
+    <img src="https://img.shields.io/github/downloads/furcy75/Dice10k/total?color=167D68&label=Download&style=flat-square" alt="Download totali">
+  </a>
   <a href="https://github.com/furcy75/Dice10k/actions/workflows/build-release.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/furcy75/Dice10k/build-release.yml?style=flat-square&label=Build" alt="Stato build">
   </a>
@@ -27,7 +35,7 @@
     <img src="https://img.shields.io/badge/Licenza-GPL--3.0-blue?style=flat-square" alt="Licenza GPL-3.0">
   </a>
   <img src="https://img.shields.io/badge/Android-6.0%2B%20(API%2023)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 6.0+">
-  <img src="https://img.shields.io/badge/Lingue-FR%20%C2%B7%20EN%20%C2%B7%20ES%20%C2%B7%20IT%20%C2%B7%20DE-informational?style=flat-square" alt="Lingue: FR, EN, ES, IT, DE">
+  <img src="https://img.shields.io/badge/Lingue-10-informational?style=flat-square" alt="10 lingue: FR, EN, ES, IT, DE, PT, NL, RU, ZH, JA">
 </p>
 
 <p align="center">
@@ -72,7 +80,7 @@
 
 ### Installazione tramite ADB (computer)
 ```sh
-adb install -r Dice10K-v1.1.0.apk
+adb install -r Dice10K-v1.2.0.apk
 ```
 
 ---
@@ -97,7 +105,7 @@ adb install -r Dice10K-v1.1.0.apk
 | **Furto di punti a cascata** | Raggiungendo il totale esatto di un avversario, questi perde l’ultimo guadagno e gli eventuali nuovi pareggi si risolvono a cascata con riepilogo. |
 | **Vittoria esatta a 10.000** | Superare 10.000 annulla il turno e conta come fallo; la vittoria chiude la partita e mostra il vincitore. |
 | **Cronologia e ripresa** | Ripresa immediata della partita in corso, dettaglio scaglioni per giocatore, annullamento voci e gestione delle partite salvate. |
-| **5 lingue integrate** | Rilevamento automatico della lingua di sistema + selettore rapido: **Français, English, Español, Italiano, Deutsch**. |
+| **10 lingue integrate** | Rilevamento automatico della lingua di sistema + selettore rapido: **Français, English, Español, Italiano, Deutsch, Português, Nederlands, Русский, 中文, 日本語**. |
 | **100% offline** | Database locale SQLite, nessuna connessione richiesta. |
 
 ---
@@ -109,7 +117,7 @@ adb install -r Dice10K-v1.1.0.apk
 - **Regola dei 3 falli**: le croci appartengono allo scaglione corrente; al 3° fallo, i punti di quello scaglione vengono rimossi.
 - **Pareggio e furto di punti**: raggiungere il totale esatto di un avversario gli toglie l’ultimo turno riuscito, a cascata in caso di nuovi pareggi.
 
-👉 Leggi le regole complete nelle 5 lingue in **[REGLES.md](./REGLES.md)**.
+👉 Leggi le regole complete nelle 10 lingue in **[REGLES.md](./REGLES.md)**.
 
 ---
 

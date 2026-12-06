@@ -3,7 +3,12 @@
   <a href="./README.fr.md">🇫🇷 Français</a> ·
   <a href="./README.es.md">🇪🇸 Español</a> ·
   <a href="./README.it.md">🇮🇹 Italiano</a> ·
-  <a href="./README.de.md">🇩🇪 Deutsch</a>
+  <a href="./README.de.md">🇩🇪 Deutsch</a> ·
+  <a href="./README.pt.md">🇵🇹 Português</a> ·
+  <a href="./README.nl.md">🇳🇱 Nederlands</a> ·
+  <a href="./README.ru.md">🇷🇺 Русский</a> ·
+  <a href="./README.zh.md">🇨🇳 中文</a> ·
+  <a href="./README.ja.md">🇯🇵 日本語</a>
 </p>
 
 <p align="center">
@@ -20,6 +25,9 @@
   <a href="https://github.com/furcy75/Dice10k/releases/latest">
     <img src="https://img.shields.io/github/v/release/furcy75/Dice10k?color=167D68&label=APK&style=flat-square" alt="Latest Release">
   </a>
+  <a href="https://github.com/furcy75/Dice10k/releases">
+    <img src="https://img.shields.io/github/downloads/furcy75/Dice10k/total?color=167D68&label=Downloads&style=flat-square" alt="Total Downloads">
+  </a>
   <a href="https://github.com/furcy75/Dice10k/actions/workflows/build-release.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/furcy75/Dice10k/build-release.yml?style=flat-square&label=Build" alt="Build Status">
   </a>
@@ -27,7 +35,7 @@
     <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0 License">
   </a>
   <img src="https://img.shields.io/badge/Android-6.0%2B%20(API%2023)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 6.0+">
-  <img src="https://img.shields.io/badge/Languages-FR%20%C2%B7%20EN%20%C2%B7%20ES%20%C2%B7%20IT%20%C2%B7%20DE-informational?style=flat-square" alt="Languages: FR, EN, ES, IT, DE">
+  <img src="https://img.shields.io/badge/Languages-10-informational?style=flat-square" alt="10 Languages: FR, EN, ES, IT, DE, PT, NL, RU, ZH, JA">
 </p>
 
 <p align="center">
@@ -72,7 +80,7 @@
 
 ### Installation via ADB (computer)
 ```sh
-adb install -r Dice10K-v1.1.0.apk
+adb install -r Dice10K-v1.2.0.apk
 ```
 
 ---
@@ -97,7 +105,7 @@ adb install -r Dice10K-v1.1.0.apk
 | **Cascading point steals** | Landing on an opponent's exact total removes their latest successful gain and cascades through any new ties with a summary popup. |
 | **Exact 10,000 win** | Going over 10,000 cancels the turn and counts as a failure; winning locks the game and displays the winner. |
 | **History & resume** | Instant resume for active games, per-player tier details, undo entries, and game history management. |
-| **5 built-in languages** | Automatically matches your device language and switchable anytime: **Français, English, Español, Italiano, Deutsch**. |
+| **10 built-in languages** | Automatically matches your device language and switchable anytime: **Français, English, Español, Italiano, Deutsch, Português, Nederlands, Русский, 中文, 日本語**. |
 | **100% offline** | Local SQLite database, no internet required. |
 
 ---
@@ -111,7 +119,7 @@ The 10,000 dice game has many house variants — agree on scoring combinations b
 - **3-failures rule**: failure crosses belong to the current tier; on its 3rd failure, that tier's gain is removed.
 - **Ties & stolen points**: reaching an opponent's exact total removes their latest successful gain, cascading if new ties occur (a gain can only be removed once).
 
-👉 Read the full rules in all 5 languages in **[REGLES.md](./REGLES.md)**.
+👉 Read the full rules in all 10 languages in **[REGLES.md](./REGLES.md)**.
 
 ---
 
