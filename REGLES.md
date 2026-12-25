@@ -1,6 +1,6 @@
 # Règles du jeu des 10 000 / 10,000 Dice Game Rules
 
-> 🇫🇷 [Français](#français) · 🇬🇧 [English](#english) · 🇪🇸 [Español](#español) · 🇮🇹 [Italiano](#italiano) · 🇩🇪 [Deutsch](#deutsch) · 🇵🇹 [Português](#português) · 🇳🇱 [Nederlands](#nederlands) · 🇷🇺 [Русский](#русский) · 🇨🇳 [中文](#中文) · 🇯🇵 [日本語](#日本語)
+> <img src="./screenshots/flags/fr.svg" width="18" height="12" alt="FR"> [Français](#français) · <img src="./screenshots/flags/gb.svg" width="18" height="12" alt="EN"> [English](#english) · <img src="./screenshots/flags/es.svg" width="18" height="12" alt="ES"> [Español](#español) · <img src="./screenshots/flags/it.svg" width="18" height="12" alt="IT"> [Italiano](#italiano) · <img src="./screenshots/flags/de.svg" width="18" height="12" alt="DE"> [Deutsch](#deutsch) · <img src="./screenshots/flags/pt.svg" width="18" height="12" alt="PT"> [Português](#português) · <img src="./screenshots/flags/nl.svg" width="18" height="12" alt="NL"> [Nederlands](#nederlands) · <img src="./screenshots/flags/ru.svg" width="18" height="12" alt="RU"> [Русский](#русский) · <img src="./screenshots/flags/cn.svg" width="18" height="12" alt="ZH"> [中文](#中文) · <img src="./screenshots/flags/jp.svg" width="18" height="12" alt="JA"> [日本語](#日本語)
 
 L'application suit les scores, mais ne lance pas les dés et ne calcule pas les combinaisons. Les joueurs saisissent les points obtenus. Les variantes étant nombreuses, convenez des règles avant de commencer.
 

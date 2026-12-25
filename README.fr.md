@@ -1,14 +1,14 @@
 <p align="center">
-  <a href="./README.md">🇬🇧 English</a> ·
-  <strong>🇫🇷 Français</strong> ·
-  <a href="./README.es.md">🇪🇸 Español</a> ·
-  <a href="./README.it.md">🇮🇹 Italiano</a> ·
-  <a href="./README.de.md">🇩🇪 Deutsch</a> ·
-  <a href="./README.pt.md">🇵🇹 Português</a> ·
-  <a href="./README.nl.md">🇳🇱 Nederlands</a> ·
-  <a href="./README.ru.md">🇷🇺 Русский</a> ·
-  <a href="./README.zh.md">🇨🇳 中文</a> ·
-  <a href="./README.ja.md">🇯🇵 日本語</a>
+  <a href="./README.md"><img src="./screenshots/flags/gb.svg" width="18" height="12" alt="EN"> English</a> ·
+  <strong><img src="./screenshots/flags/fr.svg" width="18" height="12" alt="FR"> Français</strong> ·
+  <a href="./README.es.md"><img src="./screenshots/flags/es.svg" width="18" height="12" alt="ES"> Español</a> ·
+  <a href="./README.it.md"><img src="./screenshots/flags/it.svg" width="18" height="12" alt="IT"> Italiano</a> ·
+  <a href="./README.de.md"><img src="./screenshots/flags/de.svg" width="18" height="12" alt="DE"> Deutsch</a> ·
+  <a href="./README.pt.md"><img src="./screenshots/flags/pt.svg" width="18" height="12" alt="PT"> Português</a> ·
+  <a href="./README.nl.md"><img src="./screenshots/flags/nl.svg" width="18" height="12" alt="NL"> Nederlands</a> ·
+  <a href="./README.ru.md"><img src="./screenshots/flags/ru.svg" width="18" height="12" alt="RU"> Русский</a> ·
+  <a href="./README.zh.md"><img src="./screenshots/flags/cn.svg" width="18" height="12" alt="ZH"> 中文</a> ·
+  <a href="./README.ja.md"><img src="./screenshots/flags/jp.svg" width="18" height="12" alt="JA"> 日本語</a>
 </p>
 
 <p align="center">

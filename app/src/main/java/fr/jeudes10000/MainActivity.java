@@ -618,6 +618,7 @@ public final class MainActivity extends Activity {
     private EditText[] playerNameFields;
     private NumberPicker playerCountPicker;
     private long currentGameId = -1;
+    private boolean onHomeScreen = true;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -659,6 +660,16 @@ public final class MainActivity extends Activity {
     protected void onDestroy() {
         if (database != null) database.close();
         super.onDestroy();
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() {
+        if (!onHomeScreen) {
+            showHome();
+            return;
+        }
+        super.onBackPressed();
     }
 
     private String t(String key) {
@@ -768,6 +779,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showHome() {
+        onHomeScreen = true;
         currentGameId = -1;
         LinearLayout layout = page();
         addLanguageControl(layout);
@@ -911,6 +923,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showSetup() {
+        onHomeScreen = false;
         LinearLayout layout = page();
         heading(layout, t("new_game"), t("choose_players"));
         section(layout, t("players"));
@@ -967,6 +980,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showGame(long gameId) {
+        onHomeScreen = false;
         currentGameId = gameId;
         boolean wasFinished = database.isFinished(gameId);
         List<GameDatabase.Theft> thefts = database.resolveExistingTies(gameId);
@@ -1214,6 +1228,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showHistory() {
+        onHomeScreen = false;
         LinearLayout layout = page();
         heading(layout, t("recent"), null);
         List<GameDatabase.Game> games = database.games(null, 30);
@@ -1273,6 +1288,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showRules() {
+        onHomeScreen = false;
         LinearLayout layout = page();
         heading(layout, t("rules"), t("rules_intro"));
         for (String block : t("rules_body").split("\n\n")) {

@@ -235,7 +235,7 @@ final class GameDatabase extends SQLiteOpenHelper {
                 return new EntryResult(false, thefts, false, false, false);
             }
             String storedKind = kind;
-            int storedPoints = points;
+            int storedPoints = kind.equals("failure") ? 0 : points;
             long currentScore = playerScore(db, gameId, playerId);
             if (kind.equals("correction")) {
                 long projected = currentScore + points;
@@ -409,6 +409,7 @@ final class GameDatabase extends SQLiteOpenHelper {
         while (!changedPlayers.isEmpty()) {
             long playerId = changedPlayers.removeFirst();
             int score = playerScore(db, gameId, playerId);
+            if (score <= 0) continue;
             for (long tiedPlayerId : playersAtScore(db, gameId, playerId, score)) {
                 long palierId = latestActiveScoreId(db, gameId, tiedPlayerId);
                 if (palierId >= 0) {
@@ -434,11 +435,16 @@ final class GameDatabase extends SQLiteOpenHelper {
     }
 
     private void closePlayersAtOrBelowZero(SQLiteDatabase db, long gameId) {
-        String sql = "UPDATE players SET opened=0 WHERE game_id=? AND opened!=0 AND COALESCE(" +
+        String closeSql = "UPDATE players SET opened=0 WHERE game_id=? AND opened!=0 AND COALESCE(" +
                 "(SELECT SUM(e.points) FROM score_entries e " +
                 "WHERE e.player_id=players.id " +
                 "AND e.kind NOT IN ('legacy_theft','opening_ignored')), 0)<=0";
-        db.execSQL(sql, new Object[]{gameId});
+        db.execSQL(closeSql, new Object[]{gameId});
+        String reopenSql = "UPDATE players SET opened=1 WHERE game_id=? AND opened=0 AND COALESCE(" +
+                "(SELECT SUM(e.points) FROM score_entries e " +
+                "WHERE e.player_id=players.id " +
+                "AND e.kind NOT IN ('legacy_theft','opening_ignored')), 0)>0";
+        db.execSQL(reopenSql, new Object[]{gameId});
     }
 
     private long winnerIdForGame(SQLiteDatabase db, long gameId) {
